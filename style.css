@@ -1,0 +1,474 @@
+/* ========================================
+   NEON ANALYTICS DASHBOARD - FUTURISTIC STYLES
+   Premium Cyberpunk / AI SaaS Aesthetic
+   ======================================== */
+
+:root {
+  --bg-primary: #050507;
+  --bg-secondary: #0a0a0f;
+  --bg-tertiary: #111114;
+  --glass-bg: rgba(17, 17, 20, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  
+  --neon-cyan: #00f3ff;
+  --neon-purple: #a855f7;
+  --neon-blue: #3b82f6;
+  --neon-pink: #ec4899;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --glow-cyan: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px rgba(0, 243, 255, 0.3);
+  --glow-purple: 0 0 10px #a855f7, 0 0 20px #a855f7, 0 0 40px rgba(168, 85, 247, 0.3);
+  --glow-blue: 0 0 10px #3b82f6, 0 0 20px #3b82f6;
+  
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --transition-fast: 0.15s cubic-bezier(0.23, 1.0, 0.32, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.23, 1.0, 0.32, 1);
+}
+
+/* Base & Typography */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #1e2937;
+}
+
+body {
+  font-family: 'Inter', system_ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1e2937;
+}
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Glassmorphism Panels */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-strong {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Neon Glow Effects */
+.neon-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.neon-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.neon-border {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.neon-border-purple {
+  border-color: var(--neon-purple);
+  box-shadow: var(--glow-purple);
+}
+
+/* Metric Cards */
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), var(--glow-cyan);
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--neon-cyan), transparent);
+  opacity: 0.6;
+}
+
+.metric-card .value {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+/* Mini Sparkline Container */
+.sparkline-container {
+  height: 52px;
+  position: relative;
+}
+
+/* Chart Containers */
+.chart-container {
+  position: relative;
+  height: 260px;
+}
+
+.mini-chart {
+  height: 52px !important;
+}
+
+/* AI Insights */
+.insight-card {
+  transition: all var(--transition-smooth);
+  position: relative;
+}
+
+.insight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon-purple);
+  box-shadow: var(--glow-purple);
+}
+
+.ai-pulse {
+  animation: ai-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes ai-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Activity Feed */
+.activity-item {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.activity-item:hover {
+  background-color: rgba(255,255,255,0.03);
+  transform: translateX(4px);
+}
+
+.activity-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: var(--neon-cyan);
+  transition: height 0.2s ease;
+  border-radius: 0 3px 3px 0;
+}
+
+.activity-item:hover::before {
+  height: 70%;
+}
+
+/* Floating AI Orb */
+.ai-orb {
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(135deg, #a855f7, #00f3ff);
+  border-radius: 9999px;
+  box-shadow: 0 0 30px #a855f7, 0 0 60px rgba(0, 243, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
+  z-index: 50;
+  animation: orb-float 3s ease-in-out infinite;
+}
+
+.ai-orb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px #a855f7, 0 0 90px rgba(0, 243, 255, 0.6);
+}
+
+.ai-orb-inner {
+  width: 42px;
+  height: 42px;
+  background: #050507;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.ai-orb::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  animation: orb-ring 2.5s linear infinite;
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes orb-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* Terminal Widget */
+.terminal {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: #0a0a0f;
+  border: 1px solid #334155;
+}
+
+.terminal-output {
+  max-height: 168px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.terminal-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Sidebar */
+.sidebar {
+  transition: width 0.3s cubic-bezier(0.23, 1.0, 0.32, 1), transform 0.3s ease;
+  background: #0a0a0f;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar.collapsed {
+  width: 72px;
+}
+
+.nav-item {
+  position: relative;
+  transition: all var(--transition-fast);
+  border-radius: 10px;
+}
+
+.nav-item:hover {
+  background-color: rgba(255,255,255,0.06);
+  color: var(--neon-cyan);
+}
+
+.nav-item.active {
+  background: linear-gradient(to right, rgba(0, 243, 255, 0.12), transparent);
+  color: var(--neon-cyan);
+  border-left: 3px solid var(--neon-cyan);
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* Top Navbar */
+.navbar {
+  background: rgba(5, 5, 7, 0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Buttons */
+.btn-neon {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.btn-neon:hover {
+  background: rgba(0, 243, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-1px);
+}
+
+.btn-neon-purple {
+  border-color: var(--neon-purple);
+  color: var(--neon-purple);
+}
+
+.btn-neon-purple:hover {
+  background: rgba(168, 85, 247, 0.1);
+  box-shadow: var(--glow-purple);
+}
+
+/* Toast Notifications */
+.toast {
+  animation: toast-in 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Loading Screen */
+#loader {
+  background: #050507;
+  z-index: 9999;
+}
+
+.glitch-text {
+  position: relative;
+  animation: glitch 1.2s infinite linear alternate-reverse;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #00f3ff;
+  clip-path: inset(0 0 50% 0);
+  animation: glitch-anim 1.5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: 2px 0 #a855f7;
+  clip-path: inset(50% 0 0 0);
+  animation: glitch-anim2 1.2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-1px, 1px); }
+  40% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(0 0 50% 0); }
+  100% { clip-path: inset(50% 0 0 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip-path: inset(50% 0 0 0); }
+  100% { clip-path: inset(0 0 50% 0); }
+}
+
+/* Particles Canvas */
+#particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+}
+
+/* Status Indicators */
+.status-dot {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .chart-container {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 40;
+    transform: translateX(-100%);
+    height: 100vh;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .metric-card {
+    padding: 1rem;
+  }
+}
+
+/* Smooth fade in for content */
+.fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated gradient text for logo */
+.logo-gradient {
+  background: linear-gradient(90deg, #00f3ff, #a855f7, #00f3ff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 4s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 200% 50%; }
+}
+
+/* Notification dropdown */
+.notification-dropdown {
+  animation: dropdown-pop 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes dropdown-pop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

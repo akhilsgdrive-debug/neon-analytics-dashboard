@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build / temp
+dist/
+build/
+.DS_Store
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Misc
+.env
+.env.local
